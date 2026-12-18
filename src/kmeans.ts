@@ -88,7 +88,6 @@ export function* kmeansGenerator(
   const definedOptions = getDefinedOptions(options);
   validateKmeansInput(data, K);
   let centers = initializeCenters(data, K, definedOptions);
-  const clusterID: number[] = new Array(data.length);
 
   let converged = false;
   let stepNumber = 0;
@@ -97,7 +96,8 @@ export function* kmeansGenerator(
     stepResult = step(
       centers,
       data,
-      clusterID,
+      // Each yielded result owns its assignments, even after the next step.
+      new Array<number>(data.length),
       K,
       definedOptions,
       ++stepNumber,

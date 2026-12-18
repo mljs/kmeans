@@ -49,6 +49,19 @@ test('With generator', () => {
   }
 });
 
+test('retained generator results keep their own cluster assignments', () => {
+  const data = [[0], [2], [3], [10]];
+  const steps = Array.from(
+    kmeansGenerator(data, 2, { initialization: [[0], [2]] }),
+  );
+
+  expect(steps[0].clusters).toStrictEqual([0, 1, 1, 1]);
+  expect(steps[1].clusters).toStrictEqual([0, 0, 1, 1]);
+  expect(steps[0].computeInformation(data).map((info) => info.size)).toEqual([
+    1, 3,
+  ]);
+});
+
 test('Nearest points', () => {
   const data = [
     [1, 1, 1],
